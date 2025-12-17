@@ -1,12 +1,18 @@
-import { Component, signal } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
+import { Component } from '@angular/core';
+import { RouterOutlet, RouterLink } from '@angular/router';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet],
-  templateUrl: './app.html',
-  styleUrl: './app.scss'
+  standalone: true,
+  imports: [RouterOutlet, RouterLink],
+  template: `
+    <nav>
+      <button routerLink="/insert">Ajouter Client</button>
+      <button routerLink="/stats">Statistiques</button>
+    </nav>
+    <main>
+      <router-outlet></router-outlet>
+    </main>
+  `
 })
-export class App {
-  protected readonly title = signal('gestion-clients');
-}
+export class AppComponent {} // <--- Vérifiez bien ce nom précis ici
